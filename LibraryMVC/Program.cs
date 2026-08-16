@@ -16,9 +16,9 @@ builder.Services.AddDbContext<LibraryContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddSingleton<IRepository<Book>, BookRepository>();
-builder.Services.AddSingleton<IQuery<Book>, BookQuery>();
+builder.Services.AddSingleton<IBookQuery, BookQuery>();
 builder.Services.AddSingleton<IMutationService<Book>, BookMutationService>();
-builder.Services.AddSingleton<IQueryService<Book>, BookQueryService>();
+builder.Services.AddSingleton<IBookQueryService, BookQueryService>();
 
 var app = builder.Build();
 

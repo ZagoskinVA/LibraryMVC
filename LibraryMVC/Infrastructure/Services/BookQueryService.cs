@@ -1,26 +1,24 @@
-﻿using LibraryMVC.Infrastructure.Contexts;
+using LibraryMVC.Infrastructure.Contexts;
 using LibraryMVC.Infrastructure.Models;
+using LibraryMVC.Infrastructure.Queries;
 using LibraryMVC.Infrastructure.Queries.Abstracts;
 using LibraryMVC.Infrastructure.Services.Abstracts;
 
 namespace LibraryMVC.Infrastructure.Services;
 
-public class BookQueryService: IQueryService<Book>
+public class BookQueryService : IBookQueryService
 {
-    private readonly IQuery<Book> _query;
+    private readonly IBookQuery _query;
 
-    public BookQueryService(IQuery<Book> query)
+    public BookQueryService(IBookQuery query)
     {
         _query = query;
     }
 
-    public async Task<Book?> GetById(LibraryContext context, int id)
-    {
-        return await _query.GetById(context, id);
-    }
+    public Task<Book?> GetById(LibraryContext context, int id) => _query.GetById(context, id);
 
-    public async Task<IReadOnlyCollection<Book>> GetAll(LibraryContext context)
-    {
-        return await _query.GetAll(context);
-    }
+    public Task<IReadOnlyCollection<Book>> GetAll(LibraryContext context) => _query.GetAll(context);
+
+    public Task<IReadOnlyCollection<BookIndexQueryResult>> GetIndex(
+        LibraryContext context) => _query.GetIndex(context);
 }

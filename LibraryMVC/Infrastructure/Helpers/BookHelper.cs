@@ -12,7 +12,11 @@ public static class BookHelper
 
         try
         {
-            return SanitizeHtml(XDocument.Parse(xml).Root.Value);
+            var root = XDocument.Parse(xml).Root;
+            var html = root?.Element("body")?.Element("html")?.Value
+                       ?? root?.Value
+                       ?? String.Empty;
+            return SanitizeHtml(html);
         }
         catch (Exception)
         {
@@ -23,7 +27,8 @@ public static class BookHelper
     public static string XmlFromHtml(string html)
     {
         var safeHtml = SanitizeHtml(html ?? String.Empty).Replace("]]>", "]]]]><![CDATA[>");
-        return "<contents><![CDATA[" + safeHtml + "]]></contents>";
+        return "<contents><metadata><language>ru</language><format>html</format></metadata>" +
+               "<body><html><![CDATA[" + safeHtml + "]]></html></body></contents>";
     }
 
     private static string SanitizeHtml(string html)
