@@ -1,0 +1,7 @@
+@model BookViewModel
+<div class="editor-toolbar" role="toolbar" aria-label="Форматирование оглавления"><button type="button" class="btn btn-sm btn-light" data-command="bold"><strong>Ж</strong></button><button type="button" class="btn btn-sm btn-light" data-command="italic"><em>К</em></button><button type="button" class="btn btn-sm btn-light" data-command="underline"><u>Ч</u></button><button type="button" class="btn btn-sm btn-light" data-command="insertUnorderedList">Список</button><button type="button" class="btn btn-sm btn-light" data-command="formatBlock" data-value="h3">Заголовок</button></div>
+<div class="html-editor" contenteditable="true" role="textbox" aria-multiline="true" data-editor>@Html.Raw(Model.Contents ?? string.Empty)</div>
+<input asp-for="Contents" type="hidden" data-editor-value />
+<script>
+(() => { const editor = document.querySelector('[data-editor]:not([data-ready])'); if (!editor) return; editor.dataset.ready = 'true'; const form = editor.closest('form'); const value = form.querySelector('[data-editor-value]'); form.addEventListener('submit', () => value.value = editor.innerHTML); editor.closest('.col-12, .book-card').querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => { editor.focus(); document.execCommand(button.dataset.command, false, button.dataset.value || null); })); })();
+</script>

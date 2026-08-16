@@ -1,0 +1,8 @@
+@model BookViewModel
+@{ ViewData["Title"] = "Новая книга"; }
+<div class="page-heading"><p class="eyebrow">Каталог</p><h1>Новая книга</h1></div>
+<form asp-action="Create" method="post" class="book-card">
+    @Html.AntiForgeryToken()
+    <partial name="_BookFields" model="Model" />
+    <div class="d-flex gap-2 mt-4"><button class="btn btn-primary" type="submit">Сохранить</button><a class="btn btn-light" asp-action="Index">Отмена</a></div>
+</form>

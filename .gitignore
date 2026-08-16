@@ -1,0 +1,7 @@
+LibraryMVC/bin/
+LibraryMVC/obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+.idea/
+.vs/

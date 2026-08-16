@@ -1,0 +1,8 @@
+@model BookViewModel
+@{ ViewData["Title"] = "Редактирование книги"; }
+<div class="page-heading"><p class="eyebrow">Каталог / @Model.Title</p><h1>Редактирование книги</h1></div>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="book-card">
+    @Html.AntiForgeryToken()<input asp-for="Id" type="hidden" />
+    <partial name="_BookFields" model="Model" />
+    <div class="d-flex gap-2 mt-4"><button class="btn btn-primary" type="submit">Сохранить изменения</button><a class="btn btn-light" asp-action="Details" asp-route-id="@Model.Id">Отмена</a></div>
+</form>
